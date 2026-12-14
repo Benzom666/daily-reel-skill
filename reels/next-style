@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+"""Print the next film style: the first style in styles.tsv not used in the last 60 films in log.md,
+and not in the same category as the most recent film. Usage: ./next-style [category]"""
+import re, sys, os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+rows = [l.split('\t') for l in open('styles.tsv').read().splitlines()[1:]]
+cat = {r[0]: r[2] for r in rows}
+log = open('log.md').read() if os.path.exists('log.md') else ''
+used = re.findall(r'style:([a-z0-9-]+)', log)
+recent = set(used[-60:])
+last_cat = next((cat[s] for s in reversed(used) if s in cat), None)
+want = sys.argv[1].lower() if len(sys.argv) > 1 else None
+for r in rows:
+    if r[0] in recent: continue
+    if want and r[2].lower() != want: continue
+    if not want and r[2] == last_cat: continue
+    print('\t'.join(r)); break
+else:
+    print(rows[0] and '\t'.join(rows[0]))

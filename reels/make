@@ -1,0 +1,3 @@
+#!/bin/zsh
+# Make one reel from a spec: ./make specs/<name>.json
+cd "${0:A:h}" && exec node scripts/make.mjs "$@"

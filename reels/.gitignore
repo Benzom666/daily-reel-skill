@@ -1,0 +1,12 @@
+node_modules
+.venv
+whisper.cpp
+work
+out
+public/vo.wav
+public/music.wav
+public/model.glb
+src/generated
+log.md
+topics.md
+.DS_Store

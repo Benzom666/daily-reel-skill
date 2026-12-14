@@ -1,0 +1,23 @@
+{
+ "title": "Stop paying for these 3 apps",
+ "script": "Stop paying for these three apps. For voiceovers, Kokoro runs free on your laptop. For captions, Whisper times every word for you. For editing, Remotion turns code into video. Together, they cost exactly zero dollars. Save this so you remember.",
+ "voice": "am_michael",
+ "palette": "magenta",
+ "musicSeed": 12,
+ "bpm": 104,
+ "modelRotate": [90, 0, 0],
+ "model": [
+  "cog = gear(24, m=0.08, h=0.22, bore=0.32) | mat(\"chrome\", color=(0.95, 0.55, 0.85), metallic=1, roughness=0.18)",
+  "hub = cyl(0.42, 0.3, segs=96) | align(z, center, 0) | cut(cyl(0.32, 1, segs=96)) | mat(\"dark\", color=(0.25, 0.12, 0.3), metallic=1, roughness=0.3)"
+ ],
+ "scenes": [
+  {"type": "hook", "kicker": "STOP PAYING FOR", "big": "3", "bigAt": "three", "sub": "APPS", "subAt": "apps"},
+  {"type": "list", "at": "voiceovers", "title": "FREE SWAPS", "items": [
+    {"label": "VOICEOVERS", "note": "runs on your laptop", "value": "Kokoro", "right": "FREE", "at": "Kokoro"},
+    {"label": "CAPTIONS", "note": "times every word", "value": "Whisper", "right": "FREE", "at": "Whisper"},
+    {"label": "EDITING", "note": "code into video", "value": "Remotion", "right": "FREE", "at": "Remotion"}
+   ],
+   "total": {"label": "TOTAL", "value": "$0", "at": "zero"}},
+  {"type": "cta", "at": "Save", "big": "SAVE THIS", "sub": "so you remember", "subAt": "remember"}
+ ]
+}

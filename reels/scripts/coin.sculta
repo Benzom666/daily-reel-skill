@@ -1,0 +1,7 @@
+_reed = box(0.03, 0.06, 0.2) | radial(90, r=1.0)
+coin = cyl(1, 0.16, segs=180) | align(z, center, 0) | cut(_reed) | bevel(top_rim, 0.02, segs=2) | bevel(bottom_rim, 0.02, segs=2) | mat("gold", color=(1.0, 0.7, 0.26), metallic=1, roughness=0.24)
+rimf = torus(0.84, 0.03, segs=128) | align(z, center, 0.08) | mat("gold_hi", color=(1.0, 0.82, 0.42), metallic=1, roughness=0.12)
+rimb = torus(0.84, 0.03, segs=128) | align(z, center, -0.08) | mat("gold_hi", color=(1.0, 0.82, 0.42), metallic=1, roughness=0.12)
+_star = extrude2d([((0.36 + 0.2*cos(i*pi))*cos(pi/2 + i*pi/5), (0.36 + 0.2*cos(i*pi))*sin(pi/2 + i*pi/5)) for i in range(10)], 0, 0.07)
+front = _star | align(z, min, 0.075) | bevel(top_rim, 0.012) | mat("gold_hi", color=(1.0, 0.82, 0.42), metallic=1, roughness=0.12)
+back = _star | align(z, max, -0.075) | mat("gold_hi", color=(1.0, 0.82, 0.42), metallic=1, roughness=0.12)
